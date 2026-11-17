@@ -404,28 +404,27 @@
     // LOGIKA PEMISAHAN KATEGORI STATUS MANUAL
     // =====================================================================
     function getItemCategory(itm) {
-      var st = String(itm.status || '').toUpperCase().trim();
-      
-      if (st.indexOf('DITOLAK') !== -1 || st.indexOf('BATAL') !== -1) return 'DITOLAK';
-      if (st.indexOf('BELUM JADI PR') !== -1 || st.indexOf('BELUM PR') !== -1) return 'BELUM_PR';
-      if (st.indexOf('BELUM PO') !== -1) return 'BELUM_PO';
-      if (st.indexOf('SUDAH DATANG') !== -1) return 'SUDAH_DATANG';
-      if (st.indexOf('TUNGGU KEDATANGAN') !== -1) return 'TUNGGU_KEDATANGAN';
-      
-      // Fallback jika status tidak terisi spesifik
-      var po = String(itm.no_po || '').toUpperCase().trim();
-      var pr = String(itm.no_pr || '').toUpperCase().trim();
-      var invalidData = ['', '-', '.', '0', 'N/A', 'TBA', 'BELUM', 'KOSONG', 'FALSE'];
-      
-      if (invalidData.indexOf(po) === -1) {
-         return 'SUDAH_DATANG'; // Dianggap default selesai jika PO ada
-      } else if (invalidData.indexOf(pr) === -1) {
-         return 'BELUM_PO';
-      } else {
-         return 'BELUM_PR';
-      }
-    }
-
+  var st = String(itm.status || '').toUpperCase().trim();
+  
+  if (st.indexOf('DITOLAK') !== -1 || st.indexOf('BATAL') !== -1) return 'DITOLAK';
+  if (st.indexOf('BELUM JADI PR') !== -1 || st.indexOf('BELUM PR') !== -1) return 'BELUM_PR';
+  if (st.indexOf('BELUM PO') !== -1) return 'BELUM_PO';
+  if (st.indexOf('SUDAH DATANG') !== -1 || st.indexOf('SELESAI') !== -1) return 'SUDAH_DATANG';
+  if (st.indexOf('TUNGGU KEDATANGAN') !== -1) return 'TUNGGU_KEDATANGAN';
+  
+  // Fallback jika status di Sheet kosong / '-' / tidak dikenal
+  var po = String(itm.no_po || '').toUpperCase().trim();
+  var pr = String(itm.no_pr || '').toUpperCase().trim();
+  var invalidData = ['', '-', '.', '0', 'N/A', 'TBA', 'BELUM', 'KOSONG', 'FALSE'];
+  
+  if (invalidData.indexOf(po) === -1) {
+     return 'TUNGGU_KEDATANGAN'; // PO sudah terbit, tapi status belum ditandai Sudah Datang
+  } else if (invalidData.indexOf(pr) === -1) {
+     return 'BELUM_PO';
+  } else {
+     return 'BELUM_PR';
+  }
+}
     function updateStats() {
       var allItems = 0;
       var statSudahDatang = 0;
