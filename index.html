@@ -29,90 +29,109 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    /* Latar papan kuadran lembut yang nyaman dipandang */
     body {
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 45%, #cbd5e1 100%);
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(217, 119, 6, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(5, 150, 105, 0.07) 0%, transparent 42%);
       background-attachment: fixed;
       min-height: 100vh;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     html.dark body {
-      background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e293b 100%);
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.11) 0%, transparent 45%);
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(203, 213, 225, 0.8);
-      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
-      transition: background 0.25s ease, border-color 0.25s ease;
+    /* Strip aksen 4 kuadran pada header & panel utama */
+    .quadrant-bar {
+      height: 4px;
+      background: linear-gradient(90deg,
+        #e11d48 0% 25%,
+        #d97706 25% 50%,
+        #2563eb 50% 75%,
+        #059669 75% 100%
+      );
     }
 
-    html.dark .glass-card {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(71, 85, 105, 0.5);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35);
+    .board-panel {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .glass-input {
-      background: rgba(248, 250, 252, 0.95);
+    html.dark .board-panel {
+      background: rgba(30, 41, 59, 0.86);
+      border-color: rgba(71, 85, 105, 0.55);
+      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Modul sudut kuadran pada kartu indikator */
+    .corner-red { border-top: 3px solid #e11d48; }
+    .corner-amber { border-top: 3px solid #d97706; }
+    .corner-blue { border-top: 3px solid #2563eb; }
+    .corner-emerald { border-top: 3px solid #059669; }
+    .corner-indigo { border-top: 3px solid #4f46e5; }
+    .corner-cyan { border-top: 3px solid #0891b2; }
+    .corner-slate { border-top: 3px solid #64748b; }
+
+    .field-control {
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
-    html.dark .glass-input {
-      background: rgba(15, 23, 42, 0.75);
+    html.dark .field-control {
+      background: #0f172a;
       border-color: #334155;
       color: #f1f5f9;
     }
 
-    .glass-input:focus {
+    .field-control:focus {
       border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
       outline: none;
     }
 
-    .stat-card {
-      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    .kpi-tile {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .stat-card:hover {
-      transform: translateY(-3px);
+    .kpi-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.12);
     }
-    .stat-card.active-filter {
-      ring: 2px;
-      border-color: #2563eb !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
-    }
-
-    .btn-bounce {
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-bounce:hover {
-      transform: translateY(-1px);
-    }
-    .btn-bounce:active {
-      transform: translateY(0);
+    .kpi-tile.selected-tile {
+      box-shadow: 0 0 0 2.5px #2563eb, 0 10px 20px -6px rgba(37, 99, 235, 0.25);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
     html.dark ::-webkit-scrollbar-thumb { background: #475569; }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-row {
-      animation: fadeSlideUp 0.22s ease forwards;
+    .row-enter {
+      animation: rowEnter 0.2s ease forwards;
     }
 
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .glass-card, .stat-card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
-      header, .no-print, #toastContainer, #paginationContainer { display: none !important; }
+      .board-panel, .kpi-tile { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
+      header, .no-print, #toastContainer, #paginationContainer, .quadrant-bar { display: none !important; }
       table, th, td { border: 1px solid #cbd5e1 !important; color: #000 !important; }
     }
   </style>
@@ -121,54 +140,62 @@
 
   <div class="max-w-[1440px] mx-auto space-y-5">
 
-    <!-- Header -->
-    <header class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-      <div class="flex items-center gap-4">
-        <div class="p-3.5 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-800 rounded-2xl shadow-lg shadow-blue-900/20 text-white shrink-0">
-          <i data-lucide="clipboard-list" class="w-7 h-7 text-blue-200"></i>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Dashboard & Riwayat PP</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700/60">
-              Engineering & Maintenance
-            </span>
+    <!-- Header Utama -->
+    <header class="board-panel rounded-2xl overflow-hidden">
+      <div class="quadrant-bar w-full"></div>
+      <div class="p-5 sm:p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+        <div class="flex items-center gap-4">
+          <!-- Emblem 4 Kuadran -->
+          <div class="w-14 h-14 rounded-2xl p-1.5 bg-slate-900 dark:bg-slate-950 shadow-md grid grid-cols-2 grid-rows-2 gap-1 shrink-0" aria-hidden="true">
+            <span class="rounded-tl-lg bg-rose-600"></span>
+            <span class="rounded-tr-lg bg-amber-500"></span>
+            <span class="rounded-bl-lg bg-blue-600"></span>
+            <span class="rounded-br-lg bg-emerald-500"></span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-            Monitoring & Tracking Permintaan Pengadaan Barang • Terintegrasi Google Sheets
-          </p>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Dashboard & Riwayat PP
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+                Monitoring Pengadaan
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+              Pelacakan Permintaan Pembelian (PP), Requisition (PR), dan Order (PO) • Terhubung Google Sheets
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
-        <!-- Dark Mode Toggle -->
-        <button onclick="toggleTheme()" id="themeBtn" title="Ganti Tema Terang / Gelap" class="btn-bounce p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition">
-          <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-amber-300"></i>
-          <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-slate-700"></i>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+          <button type="button" onclick="toggleTheme()" title="Ganti mode terang atau gelap" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition flex items-center gap-1.5 text-xs font-semibold">
+            <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-amber-300"></i>
+            <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+            <span class="hidden sm:inline" id="themeLabel">Tema</span>
+          </button>
 
-        <button onclick="exportCSV()" class="btn-bounce flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-          <span>Export CSV</span>
-        </button>
+          <button type="button" onclick="exportCSV()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Export CSV</span>
+          </button>
 
-        <button onclick="window.print()" class="btn-bounce flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-600 shadow-sm transition">
-          <i data-lucide="printer" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
-          <span>Cetak</span>
-        </button>
+          <button type="button" onclick="window.print()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-600 shadow-sm transition">
+            <i data-lucide="printer" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
+            <span>Cetak</span>
+          </button>
 
-        <button onclick="fetchFromSheets()" id="syncBtn" class="btn-bounce flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition">
-          <i data-lucide="refresh-cw" class="w-4 h-4" id="refresh-icon"></i>
-          <span>Sync Data</span>
-        </button>
+          <button type="button" onclick="fetchFromSheets()" id="syncBtn" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4" id="refresh-icon"></i>
+            <span>Sinkronkan</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- KPI Cards (Klik Kartu untuk Quick Filter) -->
-    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3" aria-label="Ringkasan pengadaan">
+    <!-- 7 Kartu Indikator Status (Klik untuk Filter Langsung) -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3" aria-label="Ringkasan status pengadaan">
       
-      <!-- Card 1: Total Dokumen PP -->
-      <button type="button" onclick="quickFilterCategory('ALL')" id="card-ALL" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('ALL')" id="card-ALL" class="kpi-tile board-panel corner-blue rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Dokumen PP</span>
           <div class="p-1.5 bg-blue-50 dark:bg-blue-900/40 rounded-lg text-blue-600 dark:text-blue-300">
@@ -177,12 +204,11 @@
         </div>
         <div>
           <span id="statPP" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">0</span>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Total Terdaftar</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Total Dokumen</p>
         </div>
       </button>
 
-      <!-- Card 2: Total Jenis Barang -->
-      <button type="button" onclick="quickFilterCategory('ALL')" id="card-ITEMS" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('ALL')" id="card-ITEMS" class="kpi-tile board-panel corner-indigo rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Item</span>
           <div class="p-1.5 bg-indigo-50 dark:bg-indigo-900/40 rounded-lg text-indigo-600 dark:text-indigo-300">
@@ -195,8 +221,7 @@
         </div>
       </button>
 
-      <!-- Card 3: Sudah Datang -->
-      <button type="button" onclick="quickFilterCategory('SUDAH_DATANG')" id="card-SUDAH_DATANG" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('SUDAH_DATANG')" id="card-SUDAH_DATANG" class="kpi-tile board-panel corner-emerald rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sudah Datang</span>
           <div class="p-1.5 bg-emerald-50 dark:bg-emerald-900/40 rounded-lg text-emerald-600 dark:text-emerald-300">
@@ -205,12 +230,11 @@
         </div>
         <div>
           <span id="statSudahDatang" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 leading-none">0</span>
-          <p class="text-[11px] text-emerald-700 dark:text-emerald-300/80 font-medium mt-1.5">Telah Diterima</p>
+          <p class="text-[11px] text-emerald-700 dark:text-emerald-300/80 font-medium mt-1.5">Barang Diterima</p>
         </div>
       </button>
 
-      <!-- Card 4: Tunggu Kedatangan -->
-      <button type="button" onclick="quickFilterCategory('TUNGGU_KEDATANGAN')" id="card-TUNGGU_KEDATANGAN" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('TUNGGU_KEDATANGAN')" id="card-TUNGGU_KEDATANGAN" class="kpi-tile board-panel corner-cyan rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tunggu Datang</span>
           <div class="p-1.5 bg-cyan-50 dark:bg-cyan-900/40 rounded-lg text-cyan-600 dark:text-cyan-300">
@@ -219,12 +243,11 @@
         </div>
         <div>
           <span id="statTungguKedatangan" class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 leading-none">0</span>
-          <p class="text-[11px] text-cyan-700 dark:text-cyan-300/80 font-medium mt-1.5">Proses Vendor</p>
+          <p class="text-[11px] text-cyan-700 dark:text-cyan-300/80 font-medium mt-1.5">Dalam Pengiriman</p>
         </div>
       </button>
 
-      <!-- Card 5: Belum PO -->
-      <button type="button" onclick="quickFilterCategory('BELUM_PO')" id="card-BELUM_PO" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('BELUM_PO')" id="card-BELUM_PO" class="kpi-tile board-panel corner-amber rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Belum PO</span>
           <div class="p-1.5 bg-amber-50 dark:bg-amber-900/40 rounded-lg text-amber-600 dark:text-amber-300">
@@ -237,8 +260,7 @@
         </div>
       </button>
 
-      <!-- Card 6: Belum Jadi PR -->
-      <button type="button" onclick="quickFilterCategory('BELUM_PR')" id="card-BELUM_PR" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('BELUM_PR')" id="card-BELUM_PR" class="kpi-tile board-panel corner-slate rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Belum Jadi PR</span>
           <div class="p-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-slate-600 dark:text-slate-300">
@@ -251,8 +273,7 @@
         </div>
       </button>
 
-      <!-- Card 7: Ditolak -->
-      <button type="button" onclick="quickFilterCategory('DITOLAK')" id="card-DITOLAK" class="stat-card glass-card rounded-2xl p-4 text-left flex flex-col justify-between relative overflow-hidden cursor-pointer">
+      <button type="button" onclick="quickFilterCategory('DITOLAK')" id="card-DITOLAK" class="kpi-tile board-panel corner-red rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
         <div class="flex justify-between items-start mb-2">
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Ditolak / Batal</span>
           <div class="p-1.5 bg-rose-50 dark:bg-rose-900/40 rounded-lg text-rose-600 dark:text-rose-300">
@@ -261,14 +282,14 @@
         </div>
         <div>
           <span id="statDitolak" class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">0</span>
-          <p class="text-[11px] text-rose-700 dark:text-rose-300/80 font-medium mt-1.5">Dibatalkan</p>
+          <p class="text-[11px] text-rose-700 dark:text-rose-300/80 font-medium mt-1.5">Tidak Diproses</p>
         </div>
       </button>
 
     </section>
 
-    <!-- Status Bar & Active Filter Indicator -->
-    <div class="glass-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" aria-live="polite">
+    <!-- Baris Status Sinkronisasi & Ringkasan Kuantitas Tampilan -->
+    <div class="board-panel rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs" aria-live="polite">
       <div class="flex items-center gap-2.5">
         <span class="relative flex h-2.5 w-2.5">
           <span id="syncPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -276,57 +297,85 @@
         </span>
         <p id="syncStatus" class="font-medium text-slate-600 dark:text-slate-300">Mempersiapkan sinkronisasi...</p>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="text-[11px] text-slate-400 hidden sm:inline">Tips: Klik kartu status di atas untuk filter cepat</span>
+
+      <!-- Ringkasan Kuantitas Hasil Filter -->
+      <div id="filteredSummaryBar" class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+        <span>Item Tampil: <b id="sumFilteredItems" class="text-slate-900 dark:text-white">0</b></span>
+        <span class="text-slate-300 dark:text-slate-600">|</span>
+        <span>Total Qty PP: <b id="sumQtyPP" class="text-slate-900 dark:text-white">0</b></span>
+        <span class="text-slate-300 dark:text-slate-600">|</span>
+        <span>Total Qty PO: <b id="sumQtyPO" class="text-blue-700 dark:text-blue-300">0</b></span>
+        <span class="text-slate-300 dark:text-slate-600">|</span>
+        <span>Sisa Qty: <b id="sumQtySisa" class="text-amber-700 dark:text-amber-300">0</b></span>
       </div>
     </div>
 
-    <!-- Toolbar Pencarian & Filter -->
-    <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 no-print">
-      <!-- Search Input dengan Tombol Clear -->
-      <div class="relative flex-1 max-w-xl">
-        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="Cari No PP, Pemohon, Kode/Nama Barang, No PR, No PO..." class="w-full glass-input pl-10 pr-9 py-2.5 rounded-xl text-xs font-medium placeholder-slate-400">
-        <button type="button" id="clearSearchBtn" onclick="clearSearch()" title="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700">
-          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+    <!-- Toolbar Pencarian, Filter Tanggal, Status & Mode Tampilan -->
+    <div class="board-panel rounded-2xl p-4 space-y-3 no-print">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <!-- Pencarian -->
+        <div class="relative flex-1 max-w-xl">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="Cari No PP, Pemohon, Kode/Nama Barang, No PR, No PO... (Tekan '/' untuk fokus)" class="w-full field-control pl-10 pr-9 py-2.5 rounded-xl text-xs font-medium placeholder-slate-400">
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()" title="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Mode Tampilan & Expand/Collapse -->
+        <div class="flex flex-wrap items-center gap-2 justify-between sm:justify-end">
+          <div id="expandControls" class="flex items-center gap-1">
+            <button type="button" onclick="toggleAllAccordions(true)" title="Buka semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition flex items-center gap-1">
+              <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Buka Semua</span>
+            </button>
+            <button type="button" onclick="toggleAllAccordions(false)" title="Lipat semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition flex items-center gap-1">
+              <i data-lucide="chevrons-up" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Lipat Semua</span>
+            </button>
+          </div>
+
+          <div class="bg-slate-200/80 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-300/70 dark:border-slate-700 flex gap-1">
+            <button type="button" id="viewGroupedBtn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm">
+              Per Dokumen PP
+            </button>
+            <button type="button" id="viewFlatBtn" onclick="setViewMode('flat')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+              Tabel Rincian
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Filter Detail: Status & Rentang Tanggal PP -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <label for="statusFilter" class="font-semibold text-slate-600 dark:text-slate-300">Status:</label>
+            <select id="statusFilter" onchange="onDropdownStatusChange()" class="field-control rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer">
+              <option value="all">Semua Status</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <label for="dateFrom" class="font-semibold text-slate-600 dark:text-slate-300">Tgl PP Dari:</label>
+            <input type="date" id="dateFrom" onchange="resetPageAndRender()" class="field-control rounded-xl px-2.5 py-1.5 text-xs font-medium">
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <label for="dateTo" class="font-semibold text-slate-600 dark:text-slate-300">Sampai:</label>
+            <input type="date" id="dateTo" onchange="resetPageAndRender()" class="field-control rounded-xl px-2.5 py-1.5 text-xs font-medium">
+          </div>
+        </div>
+
+        <button type="button" id="resetFilterBtn" onclick="resetAllFilters()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/60 transition flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Filter</span>
         </button>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 justify-between sm:justify-end">
-        <!-- Filter Dropdown -->
-        <div class="flex items-center gap-2">
-          <label for="statusFilter" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Status:</label>
-          <select id="statusFilter" onchange="onDropdownStatusChange()" class="glass-input rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer">
-            <option value="all">Semua Status</option>
-          </select>
-        </div>
-
-        <!-- Expand / Collapse All (Khusus Mode Grouped) -->
-        <div id="expandControls" class="flex items-center gap-1">
-          <button type="button" onclick="toggleAllAccordions(true)" title="Buka semua rincian" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition flex items-center gap-1">
-            <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Buka Semua</span>
-          </button>
-          <button type="button" onclick="toggleAllAccordions(false)" title="Tutup semua rincian" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition flex items-center gap-1">
-            <i data-lucide="chevrons-up" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Tutup Semua</span>
-          </button>
-        </div>
-
-        <!-- Switch View Mode -->
-        <div class="bg-slate-200/80 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-300/70 dark:border-slate-700 flex gap-1">
-          <button id="viewGroupedBtn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm">
-            Grouped PP
-          </button>
-          <button id="viewFlatBtn" onclick="setViewMode('flat')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-            Rincian Item
-          </button>
-        </div>
-      </div>
     </div>
 
-    <!-- Container Tabel -->
-    <div class="glass-card rounded-2xl p-4 sm:p-6 overflow-hidden relative">
+    <!-- Area Tabel Data -->
+    <div class="board-panel rounded-2xl p-4 sm:p-6 overflow-hidden relative">
       <div class="overflow-x-auto min-h-[340px]">
         <div id="tableContainer"></div>
       </div>
@@ -335,27 +384,27 @@
 
   </div>
 
-  <!-- Toast Container -->
+  <!-- Container Notifikasi -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none max-w-sm"></div>
 
   <script>
     // URL WEB APP GOOGLE APPS SCRIPT
     var scriptUrl = 'https://script.google.com/macros/s/AKfycbw6sBj-fTwiUgujizXeerMQUMEAa3EdDj4XhMME7dZ10EmUwP6IbCrcQMT0OomqNkbg1A/exec';
     
-    var CACHE_DATA_KEY = 'rekap_pp_cached_data_v1';
-    var CACHE_SYNC_KEY = 'rekap_pp_last_sync_v1';
-    var THEME_KEY = 'rekap_pp_theme_v1';
+    var CACHE_DATA_KEY = 'rekap_pp_board_cache_v1';
+    var CACHE_SYNC_KEY = 'rekap_pp_board_sync_v1';
+    var THEME_KEY = 'rekap_pp_board_theme_v1';
 
     var ppData = [];
     var currentViewMode = 'grouped';
-    var activeCategoryFilter = 'ALL'; // ALL, SUDAH_DATANG, TUNGGU_KEDATANGAN, BELUM_PO, BELUM_PR, DITOLAK
-    var collapsedMap = {}; // Menyimpan state lipat/buka per No PP
+    var activeCategoryFilter = 'ALL';
+    var collapsedMap = {};
     var lastSyncedAt = localStorage.getItem(CACHE_SYNC_KEY) || null;
     
     var currentPage = 1;
     var rowsPerPage = 10;
 
-    // ==================== TEMA GELAP / TERANG ====================
+    // ==================== TEMA ====================
     function initTheme() {
       var saved = localStorage.getItem(THEME_KEY);
       if (saved === 'dark') {
@@ -363,15 +412,24 @@
       } else {
         document.documentElement.classList.remove('dark');
       }
+      updateThemeLabel();
     }
 
     function toggleTheme() {
-      var isDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('dark');
+      var isDark = document.documentElement.classList.contains('dark');
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeLabel();
       lucide.createIcons();
     }
 
-    // ==================== NORMALISASI & UTILITAS ====================
+    function updateThemeLabel() {
+      var lbl = document.getElementById('themeLabel');
+      if (!lbl) return;
+      lbl.textContent = document.documentElement.classList.contains('dark') ? 'Gelap' : 'Terang';
+    }
+
+    // ==================== NORMALISASI & PARSING TANGGAL ====================
     function normalizeRecords(records) {
       if (!Array.isArray(records)) return [];
       return records.map(function(pp) {
@@ -403,6 +461,31 @@
       });
     }
 
+    // Mengonversi string tanggal (YYYY-MM-DD, DD/MM/YYYY, atau ISO) ke timestamp awal hari (WIB/lokal)
+    function parseDateValue(dateStr) {
+      if (!dateStr) return null;
+      var s = String(dateStr).trim();
+      if (!s) return null;
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY
+      var dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) {
+        var dt1 = new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10));
+        return isNaN(dt1.getTime()) ? null : dt1.setHours(0, 0, 0, 0);
+      }
+
+      // Format YYYY-MM-DD atau ISO
+      var isoPart = s.slice(0, 10);
+      var ymd = isoPart.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymd) {
+        var dt2 = new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10));
+        return isNaN(dt2.getTime()) ? null : dt2.setHours(0, 0, 0, 0);
+      }
+
+      var fallback = new Date(s);
+      return isNaN(fallback.getTime()) ? null : fallback.setHours(0, 0, 0, 0);
+    }
+
     function escapeHTML(value) {
       return String(value || '').replace(/[&<>"']/g, function(ch) {
         return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
@@ -412,10 +495,22 @@
     function copyText(text, label) {
       if (!text || text === '-') return;
       navigator.clipboard.writeText(text).then(function() {
-        showNotification((label || 'Teks') + ' "' + text + '" disalin!', 'success');
+        showNotification((label || 'Informasi') + ' berhasil disalin.', 'success');
       }).catch(function() {
-        showNotification('Gagal menyalin teks.', 'error');
+        showNotification('Gagal menyalin ke clipboard.', 'error');
       });
+    }
+
+    function copyDocSummary(pp) {
+      if (!pp) return;
+      var lines = [
+        'No. PP: ' + (pp.no_pp || '-') + ' | Tgl: ' + (pp.tgl_pp || '-') + ' | Pemohon: ' + (pp.user || '-')
+      ];
+      (pp.items || []).forEach(function(itm, i) {
+        var sisa = Math.max(0, (itm.qty_pp || 0) - (itm.qty_po || 0));
+        lines.push((i + 1) + '. ' + (itm.nama_barang || '-') + ' (PP: ' + itm.qty_pp + ' ' + itm.satuan + ', PO: ' + (itm.qty_po || 0) + ', Sisa: ' + sisa + ') - ' + (itm.status || '-'));
+      });
+      copyText(lines.join('\n'), 'Ringkasan ' + (pp.no_pp || 'PP'));
     }
 
     function setSyncStatus(message, state) {
@@ -427,7 +522,7 @@
         if (lastSyncedAt) {
           var d = new Date(lastSyncedAt);
           if (!isNaN(d.getTime())) {
-            fullMsg += ' • Terakhir Sync: ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            fullMsg += ' • Pembaruan terakhir: ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
           }
         }
         el.textContent = fullMsg;
@@ -486,18 +581,52 @@
       document.getElementById('statBelumPR').textContent = statBelumPR;
       document.getElementById('statDitolak').textContent = statDitolak;
 
-      // Highlight kartu kategori yang aktif
       var cards = ['ALL', 'SUDAH_DATANG', 'TUNGGU_KEDATANGAN', 'BELUM_PO', 'BELUM_PR', 'DITOLAK'];
       cards.forEach(function(c) {
         var el = document.getElementById('card-' + c);
         if (el) {
-          if (activeCategoryFilter === c && c !== 'ALL') {
-            el.classList.add('active-filter');
-          } else {
-            el.classList.remove('active-filter');
-          }
+          if (activeCategoryFilter === c && c !== 'ALL') el.classList.add('selected-tile');
+          else el.classList.remove('selected-tile');
         }
       });
+    }
+
+    function updateFilteredSummary(filteredDocs, statusFilter) {
+      var itemCount = 0;
+      var totalPP = 0;
+      var totalPO = 0;
+      var totalSisa = 0;
+
+      filteredDocs.forEach(function(pp) {
+        (pp.items || []).forEach(function(itm) {
+          if (statusFilter !== 'all' && itm.status !== statusFilter) return;
+          if (activeCategoryFilter !== 'ALL' && getItemCategory(itm) !== activeCategoryFilter) return;
+          var qPP = Number(itm.qty_pp) || 0;
+          var qPO = Number(itm.qty_po) || 0;
+          itemCount++;
+          totalPP += qPP;
+          totalPO += qPO;
+          totalSisa += Math.max(0, qPP - qPO);
+        });
+      });
+
+      document.getElementById('sumFilteredItems').textContent = itemCount.toLocaleString('id-ID');
+      document.getElementById('sumQtyPP').textContent = totalPP.toLocaleString('id-ID');
+      document.getElementById('sumQtyPO').textContent = totalPO.toLocaleString('id-ID');
+      document.getElementById('sumQtySisa').textContent = totalSisa.toLocaleString('id-ID');
+    }
+
+    function syncResetButtonVisibility() {
+      var q = document.getElementById('searchInput').value.trim();
+      var st = document.getElementById('statusFilter').value;
+      var dFrom = document.getElementById('dateFrom').value;
+      var dTo = document.getElementById('dateTo').value;
+      var hasFilter = !!(q || (st && st !== 'all') || dFrom || dTo || activeCategoryFilter !== 'ALL');
+      var btn = document.getElementById('resetFilterBtn');
+      if (btn) {
+        if (hasFilter) btn.classList.remove('hidden');
+        else btn.classList.add('hidden');
+      }
     }
 
     function updateStatusFilterOptions() {
@@ -522,7 +651,7 @@
     // ==================== FILTER & INTERAKSI ====================
     function quickFilterCategory(category) {
       if (activeCategoryFilter === category && category !== 'ALL') {
-        activeCategoryFilter = 'ALL'; // Toggle off jika diklik dua kali
+        activeCategoryFilter = 'ALL';
       } else {
         activeCategoryFilter = category;
       }
@@ -555,10 +684,19 @@
       handleSearchInput();
     }
 
+    function resetPageAndRender() {
+      currentPage = 1;
+      renderData();
+    }
+
     function resetAllFilters() {
       activeCategoryFilter = 'ALL';
       var select = document.getElementById('statusFilter');
       if (select) select.value = 'all';
+      var dFrom = document.getElementById('dateFrom');
+      var dTo = document.getElementById('dateTo');
+      if (dFrom) dFrom.value = '';
+      if (dTo) dTo.value = '';
       clearSearch();
     }
 
@@ -617,18 +755,30 @@
       }
     }
 
-    // ==================== RENDER UTAMA ====================
+    // ==================== RENDER TABEL ====================
     function renderData() {
       var container = document.getElementById('tableContainer');
       var pagContainer = document.getElementById('paginationContainer');
       var query = document.getElementById('searchInput').value.toLowerCase().trim();
       var statusFilterEl = document.getElementById('statusFilter');
       var statusFilter = statusFilterEl ? statusFilterEl.value : 'all';
-      
+      var dateFromVal = parseDateValue(document.getElementById('dateFrom').value);
+      var dateToVal = parseDateValue(document.getElementById('dateTo').value);
+
       updateStats();
+      syncResetButtonVisibility();
 
       var filtered = ppData.filter(function(pp) {
         var items = Array.isArray(pp.items) ? pp.items : [];
+
+        // Filter tanggal PP
+        if (dateFromVal !== null || dateToVal !== null) {
+          var rowTs = parseDateValue(pp.tgl_pp);
+          if (rowTs === null) return false;
+          if (dateFromVal !== null && rowTs < dateFromVal) return false;
+          if (dateToVal !== null && rowTs > dateToVal) return false;
+        }
+
         var matchHeader = String(pp.no_pp || '').toLowerCase().indexOf(query) !== -1 || 
                           String(pp.tgl_pp || '').toLowerCase().indexOf(query) !== -1 ||
                           String(pp.user || '').toLowerCase().indexOf(query) !== -1;
@@ -648,15 +798,17 @@
         return (matchHeader || matchItem) && dropdownMatch && categoryMatch;
       });
 
+      updateFilteredSummary(filtered, statusFilter);
+
       if (filtered.length === 0) {
         container.innerHTML = 
           '<div class="text-center py-16 text-slate-500 dark:text-slate-400">' +
             '<div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400 border border-slate-200 dark:border-slate-700">' +
-              '<i data-lucide="search-x" class="w-8 h-8"></i>' +
+              '<i data-lucide="inbox" class="w-8 h-8"></i>' +
             '</div>' +
-            '<p class="text-base font-bold text-slate-700 dark:text-slate-200">Tidak ada data PP yang cocok</p>' +
-            '<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba ubah kata kunci pencarian atau reset filter aktif.</p>' +
-            '<button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">Reset Semua Filter</button>' +
+            '<p class="text-base font-bold text-slate-700 dark:text-slate-200">Tidak ada data PP ditemukan</p>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sesuaikan kata kunci, rentang tanggal, atau filter status.</p>' +
+            '<button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">Reset Filter</button>' +
           '</div>';
         if (pagContainer) pagContainer.innerHTML = '';
         lucide.createIcons();
@@ -680,14 +832,16 @@
     }
 
     function renderGroupedView(container, data) {
-      var html = '<table class="w-full text-left text-xs border-collapse min-w-[760px]">' +
+      var statusFilter = document.getElementById('statusFilter').value;
+
+      var html = '<table class="w-full text-left text-xs border-collapse min-w-[780px]">' +
         '<thead>' +
           '<tr class="border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/90 uppercase font-bold tracking-wider">' +
             '<th class="py-3.5 px-4 w-[28%]">No. PP</th>' +
-            '<th class="py-3.5 px-4 w-[16%]">Tanggal PP</th>' +
-            '<th class="py-3.5 px-4 w-[22%]">User / Pemohon</th>' +
-            '<th class="py-3.5 px-4 w-[14%]">Total Item</th>' +
-            '<th class="py-3.5 px-4 w-[20%]">Progress Selesai</th>' +
+            '<th class="py-3.5 px-4 w-[15%]">Tanggal PP</th>' +
+            '<th class="py-3.5 px-4 w-[21%]">Pemohon</th>' +
+            '<th class="py-3.5 px-4 w-[13%]">Jumlah Item</th>' +
+            '<th class="py-3.5 px-4 w-[23%]">Penyelesaian & Aksi</th>' +
           '</tr>' +
         '</thead>' +
         '<tbody class="divide-y divide-slate-200/80 dark:divide-slate-700/80">';
@@ -708,9 +862,10 @@
 
         var itemsHtml = '';
         pp.items.forEach(function(itm) {
-          // Jika filter kategori aktif, highlight item yang sesuai
-          var isMatchCat = (activeCategoryFilter === 'ALL') || (getItemCategory(itm) === activeCategoryFilter);
-          var dimClass = isMatchCat ? '' : 'opacity-45';
+          var matchesActiveFilter =
+            (activeCategoryFilter === 'ALL' || getItemCategory(itm) === activeCategoryFilter) &&
+            (statusFilter === 'all' || itm.status === statusFilter);
+          var dimClass = matchesActiveFilter ? '' : 'opacity-45';
 
           var outstanding = Math.max(0, itm.qty_pp - (itm.qty_po || 0));
           var prText = itm.no_pr ? escapeHTML(itm.no_pr) + (itm.tgl_pr ? ' (' + escapeHTML(itm.tgl_pr) + ')' : '') : '-';
@@ -719,7 +874,7 @@
             ? '<span class="text-amber-700 dark:text-amber-300 font-bold ml-1 bg-amber-100 dark:bg-amber-900/50 px-1.5 py-0.5 rounded">Sisa: ' + outstanding + ' ' + escapeHTML(itm.satuan) + '</span>' 
             : '';
 
-          itemsHtml += '<div class="p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs gap-2.5 transition ' + dimClass + '">' +
+          itemsHtml += '<div class="p-3 rounded-xl bg-white dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs gap-2.5 transition ' + dimClass + '">' +
             '<div class="flex-1 min-w-0">' +
               '<p class="font-bold text-slate-800 dark:text-slate-100 break-words">' + escapeHTML(itm.nama_barang) + ' <span class="text-slate-500 dark:text-slate-400 font-mono font-medium text-[11px]">[' + escapeHTML(itm.kode_barang || '-') + ']</span></p>' +
               '<p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">' +
@@ -734,10 +889,12 @@
           '</div>';
         });
 
-        html += '<tr class="animate-row hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">' +
+        var safePayload = encodeURIComponent(JSON.stringify(pp));
+
+        html += '<tr class="row-enter hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">' +
           '<td class="py-3.5 px-4 font-bold text-blue-900 dark:text-blue-300">' +
             '<div class="flex items-center gap-2">' +
-              '<button type="button" onclick="toggleAccordion(\'' + escapeHTML(ppKey).replace(/'/g, "\\'") + '\')" title="Lipat / Buka rincian" class="p-1.5 bg-blue-100 dark:bg-blue-900/50 hover:bg-blue-200 dark:hover:bg-blue-800 rounded-lg text-blue-700 dark:text-blue-300 transition">' +
+              '<button type="button" onclick="toggleAccordion(\'' + escapeHTML(ppKey).replace(/'/g, "\\'") + '\')" title="Lipat atau buka rincian barang" class="p-1.5 bg-blue-100 dark:bg-blue-900/50 hover:bg-blue-200 dark:hover:bg-blue-800 rounded-lg text-blue-700 dark:text-blue-300 transition">' +
                 '<i data-lucide="' + (isCollapsed ? 'chevron-right' : 'chevron-down') + '" class="w-4 h-4"></i>' +
               '</button>' +
               '<span>' + escapeHTML(pp.no_pp || '-') + '</span>' +
@@ -748,20 +905,25 @@
           '<td class="py-3.5 px-4 text-slate-800 dark:text-slate-100 font-bold">' + escapeHTML(pp.user || '-') + '</td>' +
           '<td class="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-semibold">' + totalItems + ' Item</td>' +
           '<td class="py-3.5 px-4">' +
-            '<div class="flex flex-col gap-1 max-w-[160px]">' +
-              '<div class="flex justify-between items-center text-[11px] font-bold ' + (isComplete ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300') + '">' +
-                '<span>' + totalSelesai + ' / ' + totalItems + ' Selesai</span>' +
-                '<span>' + pct + '%</span>' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex flex-col gap-1 flex-1 max-w-[140px]">' +
+                '<div class="flex justify-between items-center text-[11px] font-bold ' + (isComplete ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300') + '">' +
+                  '<span>' + totalSelesai + '/' + totalItems + '</span>' +
+                  '<span>' + pct + '%</span>' +
+                '</div>' +
+                '<div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">' +
+                  '<div class="h-full rounded-full transition-all ' + (isComplete ? 'bg-emerald-500' : 'bg-amber-500') + '" style="width:' + pct + '%"></div>' +
+                '</div>' +
               '</div>' +
-              '<div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">' +
-                '<div class="h-full rounded-full transition-all ' + (isComplete ? 'bg-emerald-500' : 'bg-amber-500') + '" style="width:' + pct + '%"></div>' +
-              '</div>' +
+              '<button type="button" onclick="copyDocSummary(JSON.parse(decodeURIComponent(\'' + safePayload + '\')))" title="Salin ringkasan status PP" class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0">' +
+                '<i data-lucide="clipboard-copy" class="w-4 h-4"></i>' +
+              '</button>' +
             '</div>' +
           '</td>' +
         '</tr>';
 
         if (!isCollapsed) {
-          html += '<tr class="bg-slate-100/50 dark:bg-slate-900/40">' +
+          html += '<tr class="bg-slate-100/60 dark:bg-slate-900/45">' +
             '<td colspan="5" class="px-4 sm:px-6 py-3.5">' +
               '<div class="border-l-4 border-blue-600 pl-3.5 space-y-2">' +
                 '<div class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">' +
@@ -783,7 +945,7 @@
           '<tr class="border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/90 uppercase font-bold tracking-wider">' +
             '<th class="py-3.5 px-3">No. PP</th>' +
             '<th class="py-3.5 px-3">Tgl PP</th>' +
-            '<th class="py-3.5 px-3">User</th>' +
+            '<th class="py-3.5 px-3">Pemohon</th>' +
             '<th class="py-3.5 px-3">Kode Barang</th>' +
             '<th class="py-3.5 px-3">Nama Barang</th>' +
             '<th class="py-3.5 px-3">Satuan</th>' +
@@ -804,12 +966,11 @@
 
       data.forEach(function(pp) {
         pp.items.forEach(function(itm) {
-          // Pada Flat View, hanya tampilkan item yang cocok jika filter status aktif
           if (statusFilter !== 'all' && itm.status !== statusFilter) return;
           if (activeCategoryFilter !== 'ALL' && getItemCategory(itm) !== activeCategoryFilter) return;
 
           var outstanding = Math.max(0, itm.qty_pp - (itm.qty_po || 0));
-          html += '<tr class="animate-row hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">' +
+          html += '<tr class="row-enter hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">' +
             '<td class="py-3 px-3 font-bold text-blue-900 dark:text-blue-300 whitespace-nowrap">' + escapeHTML(pp.no_pp || '-') + '</td>' +
             '<td class="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap font-medium">' + escapeHTML(pp.tgl_pp || '-') + '</td>' +
             '<td class="py-3 px-3 text-slate-800 dark:text-slate-100 font-bold whitespace-nowrap">' + escapeHTML(pp.user || '-') + '</td>' +
@@ -843,7 +1004,7 @@
             '<span>Menampilkan total <b class="text-slate-900 dark:text-white">' + totalDocs + '</b> dokumen PP</span>' +
             '<div class="flex items-center gap-2">' +
               '<span>Baris per halaman:</span>' +
-              '<select onchange="changeRowsPerPage(this.value)" class="glass-input rounded-lg px-2.5 py-1.5 font-bold cursor-pointer">' +
+              '<select onchange="changeRowsPerPage(this.value)" class="field-control rounded-lg px-2.5 py-1.5 font-bold cursor-pointer">' +
                 '<option value="10" ' + (rowsPerPage == 10 ? 'selected' : '') + '>10</option>' +
                 '<option value="25" ' + (rowsPerPage == 25 ? 'selected' : '') + '>25</option>' +
                 '<option value="50" ' + (rowsPerPage == 50 ? 'selected' : '') + '>50</option>' +
@@ -862,7 +1023,7 @@
         '<div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-300">' +
           '<div class="flex items-center gap-3">' +
             '<span>Menampilkan <b class="text-slate-900 dark:text-white">' + startItem + '–' + endItem + '</b> dari <b class="text-slate-900 dark:text-white">' + totalDocs + '</b> dokumen</span>' +
-            '<select onchange="changeRowsPerPage(this.value)" class="glass-input rounded-lg px-2 py-1 font-bold cursor-pointer">' +
+            '<select onchange="changeRowsPerPage(this.value)" class="field-control rounded-lg px-2 py-1 font-bold cursor-pointer">' +
               '<option value="10" ' + (rowsPerPage == 10 ? 'selected' : '') + '>10 / hal</option>' +
               '<option value="25" ' + (rowsPerPage == 25 ? 'selected' : '') + '>25 / hal</option>' +
               '<option value="50" ' + (rowsPerPage == 50 ? 'selected' : '') + '>50 / hal</option>' +
@@ -870,14 +1031,14 @@
             '</select>' +
           '</div>' +
           '<div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">' +
-            '<button onclick="changePage(' + (currentPage - 1) + ')" ' + (currentPage === 1 ? 'disabled' : '') + ' ' +
+            '<button type="button" onclick="changePage(' + (currentPage - 1) + ')" ' + (currentPage === 1 ? 'disabled' : '') + ' ' +
               'class="px-3 py-1.5 rounded-lg font-bold transition ' + (currentPage === 1 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 shadow-sm') + '">' +
               'Sebelumnya' +
             '</button>' +
             '<span class="px-3.5 py-1.5 text-white font-bold bg-blue-600 rounded-lg shadow-sm">' +
               currentPage + ' <span class="text-blue-200 text-[10px] font-normal">/ ' + totalPages + '</span>' +
             '</span>' +
-            '<button onclick="changePage(' + (currentPage + 1) + ')" ' + (currentPage === totalPages ? 'disabled' : '') + ' ' +
+            '<button type="button" onclick="changePage(' + (currentPage + 1) + ')" ' + (currentPage === totalPages ? 'disabled' : '') + ' ' +
               'class="px-3 py-1.5 rounded-lg font-bold transition ' + (currentPage === totalPages ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 shadow-sm') + '">' +
               'Selanjutnya' +
             '</button>' +
@@ -903,7 +1064,7 @@
         return;
       }
       var separator = ";"; 
-      var csv = ["No PP", "Tanggal PP", "User", "Kode Barang", "Nama Barang", "Satuan", "Qty PP", "No PR", "Tanggal PR", "No PO", "Tanggal PO", "Qty PO", "Qty Outstanding", "Status"].join(separator) + "\n";
+      var csv = ["No PP", "Tanggal PP", "Pemohon", "Kode Barang", "Nama Barang", "Satuan", "Qty PP", "No PR", "Tanggal PR", "No PO", "Tanggal PO", "Qty PO", "Qty Sisa", "Status"].join(separator) + "\n";
       var formatCell = function(text) { return '"' + String(text || '').replace(/"/g, '""') + '"'; };
 
       ppData.forEach(function(pp) {
@@ -925,10 +1086,10 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showNotification("File CSV berhasil diunduh!", "success");
+      showNotification("File CSV berhasil diunduh.", "success");
     }
 
-    // ==================== FETCH DATA & CACHE ====================
+    // ==================== FETCH & CACHE ====================
     function loadFromLocalCache() {
       try {
         var cached = localStorage.getItem(CACHE_DATA_KEY);
@@ -938,17 +1099,15 @@
             ppData = normalizeRecords(parsed);
             updateStatusFilterOptions();
             renderData();
-            setSyncStatus('Menampilkan data cache lokal, menyinkronkan...', 'loading');
+            setSyncStatus('Memuat cache lokal, menyinkronkan data terbaru...', 'loading');
           }
         }
-      } catch (e) {
-        // Abaikan jika cache korup
-      }
+      } catch (e) {}
     }
 
     async function fetchFromSheets() {
       if (!scriptUrl || scriptUrl.indexOf('script.google.com') === -1) { 
-        setSyncStatus('URL Google Sheets API belum valid.', 'error'); 
+        setSyncStatus('Endpoint Google Sheets belum dikonfigurasi.', 'error'); 
         showNotification('Pastikan URL Web App Google Apps Script sudah benar.', 'error');
         return false; 
       }
@@ -959,14 +1118,14 @@
       if (syncBtn) syncBtn.disabled = true;
 
       try {
-        setSyncStatus('Mengambil data terbaru dari Google Sheets...', 'loading');
+        setSyncStatus('Mengambil data dari Google Sheets...', 'loading');
         var sep = scriptUrl.indexOf('?') !== -1 ? '&' : '?';
         var res = await fetch(scriptUrl + sep + 'action=read&_=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         
         var result = await res.json();
         if (!result || result.status !== 'success' || !Array.isArray(result.records)) {
-          throw new Error((result && result.message) || 'Format respons API tidak sesuai.');
+          throw new Error((result && result.message) || 'Format respons tidak sesuai.');
         }
         
         ppData = normalizeRecords(result.records);
@@ -976,12 +1135,12 @@
 
         updateStatusFilterOptions();
         renderData();
-        setSyncStatus('Data tersinkronisasi (' + ppData.length + ' dokumen PP)', 'success');
-        showNotification('Data berhasil dimuat dari Google Sheets!', 'success');
+        setSyncStatus('Tersinkronisasi (' + ppData.length + ' dokumen PP)', 'success');
+        showNotification('Data berhasil disinkronkan dari Google Sheets.', 'success');
         return true;
       } catch (err) {
-        setSyncStatus('Gagal sinkronisasi: ' + (err.message || 'periksa koneksi/izin Web App.'), 'error');
-        showNotification('Gagal mengambil data dari Sheets.', 'error');
+        setSyncStatus('Gagal sinkronisasi: ' + (err.message || 'periksa koneksi atau izin Web App.'), 'error');
+        showNotification('Gagal mengambil data dari Google Sheets.', 'error');
         return false;
       } finally {
         if (icon) icon.classList.remove('animate-spin');
@@ -989,7 +1148,7 @@
       }
     }
 
-    // ==================== TOAST NOTIFICATION (XSS SAFE) ====================
+    // ==================== NOTIFIKASI & SHORTCUT ====================
     function showNotification(message, type) {
       if (!type) type = 'info';
       var container = document.getElementById('toastContainer');
@@ -1013,7 +1172,14 @@
       }, 3500);
     }
 
-    // ==================== INISIALISASI ====================
+    document.addEventListener('keydown', function(e) {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'SELECT') {
+        e.preventDefault();
+        var s = document.getElementById('searchInput');
+        if (s) s.focus();
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
       initTheme();
       lucide.createIcons();
