@@ -1599,7 +1599,7 @@
 
       setSyncStatus('Menyinkronkan data dengan Google Sheets...', 'loading');
 
-      var fetchUrl = scriptUrl + (scriptUrl.indexOf('?') === -1 ? '?' : '&') + 'action=getPP&_t=' + Date.now();
+      var fetchUrl = scriptUrl + (scriptUrl.indexOf('?') === -1 ? '?' : '&') + 'action=read&_t=' + Date.now();
 
       fetch(fetchUrl)
         .then(function(res) {
@@ -1607,8 +1607,17 @@
           return res.json();
         })
         .then(function(json) {
-          var records = Array.isArray(json) ? json : (json && Array.isArray(json.data) ? json.data : null);
-          if (!records) throw new Error('Format data tidak valid');
+          if (json && json.status === 'error') {
+            throw new Error(json.message || 'Terjadi kesalahan pada server');
+          }
+
+          var records = Array.isArray(json)
+            ? json
+            : (json && Array.isArray(json.records)
+                ? json.records
+                : (json && Array.isArray(json.data) ? json.data : null));
+
+          if (!records) throw new Error('Format respons server tidak dikenali');
 
           ppData = normalizeRecords(records);
           isFetchingInitial = false;
