@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard & Riwayat Tracking PP</title>
+  <title>Dashboard & Riwayat PP</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +26,10 @@
 
   <style>
     :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     * {
@@ -39,7 +41,7 @@
       background-color: #eef2f6;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+      transition: background-color 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth);
     }
 
     html.dark body {
@@ -56,23 +58,23 @@
       transform: translate3d(0, 0, 0) scale(1.08);
       will-change: transform, background-position;
       background:
-        radial-gradient(circle at 15% 22%, rgba(203, 213, 225, 0.72) 0%, rgba(226, 232, 240, 0.25) 36%, transparent 62%),
-        radial-gradient(circle at 82% 24%, rgba(245, 158, 11, 0.26) 0%, rgba(251, 191, 36, 0.12) 38%, transparent 64%),
-        radial-gradient(circle at 52% 82%, rgba(37, 99, 235, 0.26) 0%, rgba(29, 78, 216, 0.11) 42%, transparent 68%),
+        radial-gradient(circle at 15% 22%, rgba(203, 213, 225, 0.76) 0%, rgba(226, 232, 240, 0.28) 36%, transparent 62%),
+        radial-gradient(circle at 82% 24%, rgba(245, 158, 11, 0.28) 0%, rgba(251, 191, 36, 0.14) 38%, transparent 64%),
+        radial-gradient(circle at 52% 82%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.12) 42%, transparent 68%),
         linear-gradient(125deg, #f8fafc 0%, #e2e8f0 32%, #fef3c7 56%, #dbeafe 82%, #f1f5f9 100%);
       background-size: 160% 160%, 160% 160%, 160% 160%, 240% 240%;
-      animation: sgsDriftLight 24s ease-in-out infinite alternate;
+      animation: sgsDriftLight 22s ease-in-out infinite alternate;
       transition: background 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
     }
 
     html.dark .sgs-bg-layer {
       background:
-        radial-gradient(circle at 16% 24%, rgba(148, 163, 184, 0.22) 0%, rgba(100, 116, 139, 0.08) 38%, transparent 64%),
-        radial-gradient(circle at 84% 26%, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.08) 40%, transparent 65%),
-        radial-gradient(circle at 50% 84%, rgba(37, 99, 235, 0.28) 0%, rgba(30, 64, 175, 0.12) 44%, transparent 70%),
+        radial-gradient(circle at 16% 24%, rgba(148, 163, 184, 0.24) 0%, rgba(100, 116, 139, 0.09) 38%, transparent 64%),
+        radial-gradient(circle at 84% 26%, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.09) 40%, transparent 65%),
+        radial-gradient(circle at 50% 84%, rgba(37, 99, 235, 0.30) 0%, rgba(30, 64, 175, 0.13) 44%, transparent 70%),
         linear-gradient(125deg, #0b1324 0%, #1e293b 34%, #291d09 58%, #0f2557 84%, #091120 100%);
       background-size: 160% 160%, 160% 160%, 160% 160%, 240% 240%;
-      animation: sgsDriftDark 26s ease-in-out infinite alternate;
+      animation: sgsDriftDark 24s ease-in-out infinite alternate;
     }
 
     .sgs-shimmer-ribbon {
@@ -80,28 +82,28 @@
       inset: -10%;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.48;
       background: linear-gradient(
         110deg,
         transparent 20%,
-        rgba(226, 232, 240, 0.35) 36%,
-        rgba(251, 191, 36, 0.22) 50%,
-        rgba(59, 130, 246, 0.24) 64%,
+        rgba(226, 232, 240, 0.38) 36%,
+        rgba(251, 191, 36, 0.24) 50%,
+        rgba(59, 130, 246, 0.26) 64%,
         transparent 80%
       );
       background-size: 220% 220%;
       filter: blur(28px);
-      animation: sgsRibbonMove 18s linear infinite;
+      animation: sgsRibbonMove 16s linear infinite;
     }
 
     html.dark .sgs-shimmer-ribbon {
-      opacity: 0.28;
+      opacity: 0.30;
       background: linear-gradient(
         110deg,
         transparent 22%,
-        rgba(148, 163, 184, 0.18) 38%,
-        rgba(245, 158, 11, 0.16) 52%,
-        rgba(37, 99, 235, 0.22) 66%,
+        rgba(148, 163, 184, 0.2) 38%,
+        rgba(245, 158, 11, 0.18) 52%,
+        rgba(37, 99, 235, 0.24) 66%,
         transparent 82%
       );
       background-size: 220% 220%;
@@ -157,7 +159,7 @@
         #2563eb 66.66% 100%
       );
       background-size: 200% 100%;
-      animation: barShift 8s ease-in-out infinite alternate;
+      animation: barShift 7s ease-in-out infinite alternate;
     }
 
     @keyframes barShift {
@@ -169,15 +171,15 @@
       background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(203, 213, 225, 0.85);
+      border: 1px solid rgba(203, 213, 225, 0.88);
       box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06);
-      transition: background 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+      transition: background 0.32s var(--ease-smooth), border-color 0.32s var(--ease-smooth), box-shadow 0.32s var(--ease-smooth), transform 0.28s var(--ease-spring);
     }
 
     html.dark .board-panel {
       background: rgba(15, 23, 42, 0.82);
-      border-color: rgba(100, 116, 139, 0.35);
-      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.42);
+      border-color: rgba(100, 116, 139, 0.36);
+      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.44);
     }
 
     .corner-red { border-top: 3px solid #e11d48; }
@@ -188,20 +190,21 @@
     .corner-cyan { border-top: 3px solid #0891b2; }
     .corner-slate { border-top: 3px solid #94a3b8; }
 
+    /* ==================== ANIMASI MASUK & SKELETON ==================== */
     @keyframes pageFadeUp {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(18px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
     .load-stagger {
       opacity: 0;
-      animation: pageFadeUp 0.55s var(--ease-smooth) forwards;
+      animation: pageFadeUp 0.62s var(--ease-out-expo) forwards;
     }
 
     @keyframes shimmerSweep {
@@ -228,53 +231,54 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.65) 50%,
         transparent 100%
       );
-      animation: shimmerSweep 1.45s var(--ease-smooth) infinite;
+      animation: shimmerSweep 1.3s var(--ease-smooth) infinite;
     }
 
     html.dark .skeleton-box::after {
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(148, 163, 184, 0.14) 50%,
+        rgba(148, 163, 184, 0.16) 50%,
         transparent 100%
       );
     }
 
+    /* ==================== ANIMASI SEARCH & FILTER ==================== */
     .search-wrapper {
       position: relative;
-      transition: transform 0.25s var(--ease-spring);
+      transition: transform 0.28s var(--ease-spring);
     }
 
     .search-wrapper:focus-within {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .search-icon-anim {
-      transition: color 0.2s var(--ease-smooth), transform 0.25s var(--ease-spring);
+      transition: color 0.22s var(--ease-smooth), transform 0.3s var(--ease-spring);
     }
 
     .search-wrapper:focus-within .search-icon-anim {
       color: #2563eb;
-      transform: scale(1.12);
+      transform: scale(1.16) rotate(-6deg);
     }
 
     @keyframes badgePop {
-      0% { opacity: 0; transform: scale(0.82); }
-      70% { transform: scale(1.06); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale(0.75) translateY(4px); }
+      70% { transform: scale(1.08) translateY(-1px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .badge-pop {
-      animation: badgePop 0.28s var(--ease-spring) forwards;
+      animation: badgePop 0.32s var(--ease-spring) forwards;
     }
 
     .field-control {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      transition: background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth), color 0.2s var(--ease-smooth);
+      transition: background-color 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), box-shadow 0.25s var(--ease-out-expo), transform 0.2s var(--ease-spring), color 0.22s var(--ease-smooth);
     }
 
     html.dark .field-control {
@@ -283,34 +287,56 @@
       color: #f1f5f9;
     }
 
+    .field-control:hover {
+      border-color: #94a3b8;
+    }
+
     .field-control:focus {
       border-color: #2563eb;
-      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
       outline: none;
     }
 
+    /* ==================== KARTU KPI INTERAKTIF ==================== */
     .kpi-tile {
-      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-out-expo), border-color 0.22s var(--ease-smooth);
+    }
+
+    .kpi-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.09), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.28s var(--ease-smooth);
+      pointer-events: none;
     }
 
     .kpi-tile:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.13);
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 16px 28px -8px rgba(15, 23, 42, 0.15);
+    }
+
+    .kpi-tile:hover::before {
+      opacity: 1;
     }
 
     .kpi-tile:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .kpi-tile.selected-tile {
-      transform: translateY(-2px);
-      box-shadow: 0 0 0 2.5px #2563eb, 0 12px 22px -6px rgba(37, 99, 235, 0.28);
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 0 0 2.5px #2563eb, 0 14px 26px -6px rgba(37, 99, 235, 0.32);
     }
 
+    /* ==================== TRANSISI HASIL FILTER & KARTU DOKUMEN ==================== */
     @keyframes filterResultReveal {
       0% {
         opacity: 0;
-        transform: translateY(8px) scale(0.99);
+        transform: translateY(12px) scale(0.985);
       }
       100% {
         opacity: 1;
@@ -319,31 +345,98 @@
     }
 
     .filter-reveal {
-      animation: filterResultReveal 0.32s var(--ease-smooth) forwards;
+      animation: filterResultReveal 0.38s var(--ease-out-expo) forwards;
     }
 
     @keyframes pillSlideIn {
-      from {
+      0% {
         opacity: 0;
-        transform: translateX(-8px) scale(0.95);
+        transform: translateX(-12px) scale(0.9);
       }
-      to {
+      70% {
+        transform: translateX(2px) scale(1.03);
+      }
+      100% {
         opacity: 1;
         transform: translateX(0) scale(1);
       }
     }
 
     .pill-enter {
-      animation: pillSlideIn 0.25s var(--ease-spring) forwards;
+      animation: pillSlideIn 0.32s var(--ease-spring) forwards;
     }
 
+    @keyframes rowEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .row-enter {
+      animation: rowEnter 0.36s var(--ease-out-expo) backwards;
+    }
+
+    .doc-card {
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), border-color 0.25s var(--ease-smooth);
+    }
+
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    html.dark .doc-card:hover {
+      box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .table-row-hover {
+      position: relative;
+      transition: background-color 0.2s var(--ease-smooth), transform 0.22s var(--ease-out-expo);
+    }
+
+    .table-row-hover:hover {
+      transform: translateX(3px);
+    }
+
+    /* ==================== TRANSISI ACCORDION SMOOTH (GRID-TEMPLATE-ROWS) ==================== */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.36s var(--ease-out-expo), opacity 0.28s var(--ease-smooth);
+    }
+
+    .accordion-body.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.34s var(--ease-spring);
+    }
+
+    .accordion-chevron.is-rotated {
+      transform: rotate(-90deg);
+    }
+
+    /* ==================== ANIMASI TOAST ==================== */
     @keyframes toastEnter {
       0% {
         opacity: 0;
-        transform: translateX(28px) scale(0.92);
+        transform: translateX(34px) scale(0.9);
       }
       70% {
-        transform: translateX(-4px) scale(1.02);
+        transform: translateX(-5px) scale(1.03);
       }
       100% {
         opacity: 1;
@@ -358,7 +451,7 @@
       }
       100% {
         opacity: 0;
-        transform: translateX(32px) scale(0.94);
+        transform: translateX(36px) scale(0.93);
       }
     }
 
@@ -368,35 +461,16 @@
     }
 
     .toast-enter {
-      animation: toastEnter 0.36s var(--ease-spring) forwards;
+      animation: toastEnter 0.4s var(--ease-spring) forwards;
     }
 
     .toast-exit {
-      animation: toastExit 0.26s var(--ease-smooth) forwards;
+      animation: toastExit 0.28s var(--ease-smooth) forwards;
     }
 
     .toast-bar {
       transform-origin: left center;
       animation: toastProgress 3.2s linear forwards;
-    }
-
-    @keyframes rowEnter {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .row-enter {
-      animation: rowEnter 0.26s var(--ease-smooth) backwards;
-    }
-
-    .accordion-chevron {
-      transition: transform 0.28s var(--ease-spring);
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -408,7 +482,8 @@
     @media print {
       body { background: #fff !important; color: #000 !important; animation: none !important; }
       .sgs-bg-layer, .sgs-shimmer-ribbon, .load-stagger, .filter-reveal, .row-enter, .quadrant-bar { display: none !important; opacity: 1 !important; animation: none !important; }
-      .board-panel, .kpi-tile { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
+      .board-panel, .kpi-tile, .doc-card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; transform: none !important; }
+      .accordion-body.is-collapsed { grid-template-rows: 1fr !important; opacity: 1 !important; }
       header, .no-print, #toastContainer, #paginationContainer { display: none !important; }
       table, th, td { border: 1px solid #cbd5e1 !important; color: #000 !important; }
     }
@@ -447,24 +522,24 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
-          <button type="button" onclick="toggleTheme()" title="Ganti mode terang atau gelap" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition-all duration-200 flex items-center gap-1.5 text-xs font-semibold">
-            <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-amber-300"></i>
-            <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          <button type="button" onclick="toggleTheme()" title="Ganti mode terang atau gelap" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition-all duration-200 flex items-center gap-1.5 text-xs font-semibold">
+            <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-amber-300 transition-transform duration-300"></i>
+            <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-slate-700 transition-transform duration-300"></i>
             <span class="hidden sm:inline" id="themeLabel">Terang</span>
           </button>
 
-          <button type="button" onclick="exportCSV()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-sm transition-all duration-200">
+          <button type="button" onclick="exportCSV()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 text-white text-xs font-bold shadow-sm transition-all duration-200">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>Export CSV</span>
           </button>
 
-          <button type="button" onclick="window.print()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-600 shadow-sm transition-all duration-200">
+          <button type="button" onclick="window.print()" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-95 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-600 shadow-sm transition-all duration-200">
             <i data-lucide="printer" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
             <span>Cetak</span>
           </button>
 
-          <button type="button" onclick="fetchFromSheets(true)" id="syncBtn" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all duration-200">
-            <i data-lucide="refresh-cw" class="w-4 h-4 transition-transform" id="refresh-icon"></i>
+          <button type="button" onclick="fetchFromSheets(true)" id="syncBtn" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 hover:-translate-y-0.5 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all duration-200">
+            <i data-lucide="refresh-cw" class="w-4 h-4 transition-transform duration-300" id="refresh-icon"></i>
             <span>Sinkronkan</span>
           </button>
         </div>
@@ -481,7 +556,7 @@
           </div>
         </div>
         <div>
-          <span id="statPP" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none transition-all duration-300">0</span>
+          <span id="statPP" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none tabular-nums">0</span>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Total Dokumen</p>
         </div>
       </button>
@@ -494,7 +569,7 @@
           </div>
         </div>
         <div>
-          <span id="statItems" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none transition-all duration-300">0</span>
+          <span id="statItems" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none tabular-nums">0</span>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Rincian Barang</p>
         </div>
       </button>
@@ -507,7 +582,7 @@
           </div>
         </div>
         <div>
-          <span id="statSudahDatang" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 leading-none transition-all duration-300">0</span>
+          <span id="statSudahDatang" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 leading-none tabular-nums">0</span>
           <p class="text-[11px] text-emerald-700 dark:text-emerald-300/80 font-medium mt-1.5">Barang Diterima</p>
         </div>
       </button>
@@ -520,7 +595,7 @@
           </div>
         </div>
         <div>
-          <span id="statTungguKedatangan" class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 leading-none transition-all duration-300">0</span>
+          <span id="statTungguKedatangan" class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 leading-none tabular-nums">0</span>
           <p class="text-[11px] text-cyan-700 dark:text-cyan-300/80 font-medium mt-1.5">Dalam Pengiriman</p>
         </div>
       </button>
@@ -533,7 +608,7 @@
           </div>
         </div>
         <div>
-          <span id="statBelumPO" class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 leading-none transition-all duration-300">0</span>
+          <span id="statBelumPO" class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 leading-none tabular-nums">0</span>
           <p class="text-[11px] text-amber-700 dark:text-amber-300/80 font-medium mt-1.5">Menunggu PO</p>
         </div>
       </button>
@@ -546,7 +621,7 @@
           </div>
         </div>
         <div>
-          <span id="statBelumPR" class="text-2xl sm:text-3xl font-black text-slate-700 dark:text-slate-200 leading-none transition-all duration-300">0</span>
+          <span id="statBelumPR" class="text-2xl sm:text-3xl font-black text-slate-700 dark:text-slate-200 leading-none tabular-nums">0</span>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Tahap Awal</p>
         </div>
       </button>
@@ -559,7 +634,7 @@
           </div>
         </div>
         <div>
-          <span id="statDitolak" class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 leading-none transition-all duration-300">0</span>
+          <span id="statDitolak" class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 leading-none tabular-nums">0</span>
           <p class="text-[11px] text-rose-700 dark:text-rose-300/80 font-medium mt-1.5">Tidak Diproses</p>
         </div>
       </button>
@@ -575,7 +650,7 @@
         <p id="syncStatus" class="font-medium text-slate-600 dark:text-slate-300 transition-opacity duration-200">Mempersiapkan sinkronisasi...</p>
       </div>
 
-      <div id="filteredSummaryBar" class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+      <div id="filteredSummaryBar" class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
         <span>Dokumen: <b id="sumFilteredDocs" class="text-slate-900 dark:text-white">0</b></span>
         <span class="text-slate-300 dark:text-slate-600">|</span>
         <span>Item Tampil: <b id="sumFilteredItems" class="text-slate-900 dark:text-white">0</b></span>
@@ -606,21 +681,21 @@
 
         <div class="flex flex-wrap items-center gap-2 justify-between sm:justify-end">
           <div id="expandControls" class="flex items-center gap-1 transition-opacity duration-200">
-            <button type="button" onclick="toggleAllAccordions(true)" title="Buka semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition-all duration-150 flex items-center gap-1">
+            <button type="button" onclick="toggleAllAccordions(true)" title="Buka semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-95 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition-all duration-150 flex items-center gap-1">
               <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Buka Semua</span>
             </button>
-            <button type="button" onclick="toggleAllAccordions(false)" title="Lipat semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition-all duration-150 flex items-center gap-1">
+            <button type="button" onclick="toggleAllAccordions(false)" title="Lipat semua rincian barang" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-95 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 transition-all duration-150 flex items-center gap-1">
               <i data-lucide="chevrons-up" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Lipat Semua</span>
             </button>
           </div>
 
           <div class="bg-slate-200/80 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-300/70 dark:border-slate-700 flex gap-1">
-            <button type="button" id="viewGroupedBtn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 bg-blue-600 text-white shadow-sm">
+            <button type="button" id="viewGroupedBtn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-250 bg-blue-600 text-white shadow-sm">
               Per Dokumen PP
             </button>
-            <button type="button" id="viewFlatBtn" onclick="setViewMode('flat')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200">
+            <button type="button" id="viewFlatBtn" onclick="setViewMode('flat')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-250">
               Tabel Rincian
             </button>
           </div>
@@ -689,6 +764,7 @@
     var rowsPerPage = 10;
     var searchDebounceTimer = null;
     var isFetchingInitial = true;
+    var counterRafIds = {};
 
     var CATEGORY_LABELS = {
       ALL: 'Semua Kategori',
@@ -714,6 +790,48 @@
       nov: 10, november: 10,
       des: 11, desember: 11, dec: 11, december: 11
     };
+
+    // ==================== COUNT-UP ANIMATION ====================
+    function animateCounter(id, targetValue) {
+      var el = document.getElementById(id);
+      if (!el) return;
+
+      var target = Number(targetValue) || 0;
+      var rawCurrent = el.getAttribute('data-val');
+      var start = rawCurrent !== null ? (Number(rawCurrent) || 0) : 0;
+
+      if (counterRafIds[id]) {
+        cancelAnimationFrame(counterRafIds[id]);
+      }
+
+      if (start === target) {
+        el.textContent = target.toLocaleString('id-ID');
+        el.setAttribute('data-val', String(target));
+        return;
+      }
+
+      var duration = 480;
+      var startTime = null;
+
+      function step(now) {
+        if (!startTime) startTime = now;
+        var progress = Math.min(1, (now - startTime) / duration);
+        // easeOutCubic
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(start + (target - start) * eased);
+        el.textContent = current.toLocaleString('id-ID');
+
+        if (progress < 1) {
+          counterRafIds[id] = requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toLocaleString('id-ID');
+          el.setAttribute('data-val', String(target));
+          delete counterRafIds[id];
+        }
+      }
+
+      counterRafIds[id] = requestAnimationFrame(step);
+    }
 
     // ==================== TEMA ====================
     function initTheme() {
@@ -779,7 +897,7 @@
         toast.classList.add('toast-exit');
         setTimeout(function() {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
-        }, 260);
+        }, 280);
       }, 3200);
     }
 
@@ -791,7 +909,7 @@
 
       var html = '<div class="space-y-4">';
       for (var i = 0; i < 3; i++) {
-        html += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/70 p-4 space-y-3 bg-white/60 dark:bg-slate-900/40">';
+        html += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/70 p-4 space-y-3 bg-white/60 dark:bg-slate-900/40 row-enter" style="animation-delay:' + (i * 70) + 'ms;">';
         html += '<div class="flex items-center justify-between gap-4">';
         html += '<div class="flex items-center gap-3 flex-1">';
         html += '<div class="skeleton-box w-8 h-8 shrink-0"></div>';
@@ -877,18 +995,15 @@
         var validA = tsA === null ? 0 : tsA;
         var validB = tsB === null ? 0 : tsB;
 
-        // 1. Tanggal PP terbaru berada di atas
         if (validB !== validA) {
           return validB - validA;
         }
 
-        // 2. Jika tanggal PP sama, nomor PP lebih besar berada di atas (misal /0014 di atas /0013)
         var noA = normalizeDashedNo(a.no_pp);
         var noB = normalizeDashedNo(b.no_pp);
         var cmp = noB.localeCompare(noA, undefined, { numeric: true, sensitivity: 'base' });
         if (cmp !== 0) return cmp;
 
-        // 3. Fallback urutan asli di array
         return (b._origIdx || 0) - (a._origIdx || 0);
       });
     }
@@ -929,7 +1044,6 @@
       return sortRecordsNewestFirst(mapped);
     }
 
-    // Perhitungan sisa aktif yang benar: item yang Ditolak/Batal tidak menyisakan antrean aktif
     function getActiveRemainingQty(itm) {
       if (getItemCategory(itm) === 'DITOLAK') return 0;
       var qPP = parseQtyNumber(itm.qty_pp);
@@ -1037,7 +1151,7 @@
         icon = 'ban';
       }
 
-      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap transition-transform duration-150 hover:scale-[1.02] ' + cls + '">' +
+      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap transition-all duration-200 hover:scale-105 ' + cls + '">' +
                '<i data-lucide="' + icon + '" class="w-3.5 h-3.5 shrink-0"></i>' +
                '<span>' + label + '</span>' +
              '</span>';
@@ -1064,13 +1178,13 @@
         });
       });
 
-      document.getElementById('statPP').textContent = ppData.length;
-      document.getElementById('statItems').textContent = allItems;
-      document.getElementById('statSudahDatang').textContent = statSudahDatang;
-      document.getElementById('statTungguKedatangan').textContent = statTungguKedatangan;
-      document.getElementById('statBelumPO').textContent = statBelumPO;
-      document.getElementById('statBelumPR').textContent = statBelumPR;
-      document.getElementById('statDitolak').textContent = statDitolak;
+      animateCounter('statPP', ppData.length);
+      animateCounter('statItems', allItems);
+      animateCounter('statSudahDatang', statSudahDatang);
+      animateCounter('statTungguKedatangan', statTungguKedatangan);
+      animateCounter('statBelumPO', statBelumPO);
+      animateCounter('statBelumPR', statBelumPR);
+      animateCounter('statDitolak', statDitolak);
 
       var cards = ['ALL', 'SUDAH_DATANG', 'TUNGGU_KEDATANGAN', 'BELUM_PO', 'BELUM_PR', 'DITOLAK'];
       cards.forEach(function(c) {
@@ -1283,21 +1397,40 @@
       var expandCtrl = document.getElementById('expandControls');
 
       if (mode === 'grouped') {
-        btnGrouped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 bg-blue-600 text-white shadow-sm';
-        btnFlat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200';
+        btnGrouped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-250 bg-blue-600 text-white shadow-sm scale-[1.02]';
+        btnFlat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-250';
         if (expandCtrl) expandCtrl.classList.remove('hidden');
       } else {
-        btnFlat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 bg-blue-600 text-white shadow-sm';
-        btnGrouped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200';
+        btnFlat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-250 bg-blue-600 text-white shadow-sm scale-[1.02]';
+        btnGrouped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-250';
         if (expandCtrl) expandCtrl.classList.add('hidden');
       }
 
       renderDashboard(true);
     }
 
+    // Toggle accordion mulus langsung pada DOM tanpa rebuild penuh
     function toggleAccordion(docKey) {
-      collapsedMap[docKey] = !collapsedMap[docKey];
-      renderDashboard(false);
+      var nextCollapsed = !collapsedMap[docKey];
+      collapsedMap[docKey] = nextCollapsed;
+
+      var bodyEl = document.querySelector('[data-acc-body="' + CSS.escape(docKey) + '"]');
+      var chevEl = document.querySelector('[data-acc-chev="' + CSS.escape(docKey) + '"]');
+      var btnEl = document.querySelector('.js-toggle-acc[data-toggle-key="' + CSS.escape(docKey) + '"]');
+
+      if (bodyEl && chevEl) {
+        if (nextCollapsed) {
+          bodyEl.classList.add('is-collapsed');
+          chevEl.classList.add('is-rotated');
+          if (btnEl) btnEl.setAttribute('title', 'Buka rincian');
+        } else {
+          bodyEl.classList.remove('is-collapsed');
+          chevEl.classList.remove('is-rotated');
+          if (btnEl) btnEl.setAttribute('title', 'Lipat rincian');
+        }
+      } else {
+        renderDashboard(false);
+      }
     }
 
     function toggleAllAccordions(expandAll) {
@@ -1387,7 +1520,7 @@
         var items = entry.filteredItems;
         var docKey = (pp.no_pp || 'DOC') + '_' + entry.docIdx;
         var isCollapsed = !!collapsedMap[docKey];
-        var staggerDelay = Math.min(cardIdx * 40, 280);
+        var staggerDelay = Math.min(cardIdx * 45, 320);
 
         var doneCount = 0;
         var poCount = 0;
@@ -1403,12 +1536,12 @@
         var activeTotal = Math.max(1, items.length - rejectedCount);
         var pct = Math.min(100, Math.round((doneCount / activeTotal) * 100));
 
-        html += '<div class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/50 overflow-hidden shadow-sm transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-700/70 row-enter" style="animation-delay:' + staggerDelay + 'ms;">';
+        html += '<div class="doc-card rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/50 overflow-hidden shadow-sm hover:border-blue-300 dark:hover:border-blue-700/70 row-enter" style="animation-delay:' + staggerDelay + 'ms;">';
 
         html += '<div class="px-4 py-3.5 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-3">';
         html += '<div class="flex items-center gap-3 min-w-0">';
-        html += '<button type="button" data-toggle-key="' + escapeHTML(docKey) + '" class="js-toggle-acc p-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 active:scale-95 transition-all duration-150" title="' + (isCollapsed ? 'Buka rincian' : 'Lipat rincian') + '">';
-        html += '<i data-lucide="chevron-down" class="w-4 h-4 accordion-chevron ' + (isCollapsed ? '-rotate-90' : 'rotate-0') + '"></i>';
+        html += '<button type="button" data-toggle-key="' + escapeHTML(docKey) + '" class="js-toggle-acc p-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 active:scale-90 transition-all duration-150" title="' + (isCollapsed ? 'Buka rincian' : 'Lipat rincian') + '">';
+        html += '<i data-acc-chev="' + escapeHTML(docKey) + '" data-lucide="chevron-down" class="w-4 h-4 accordion-chevron ' + (isCollapsed ? 'is-rotated' : '') + '"></i>';
         html += '</button>';
 
         html += '<div class="min-w-0">';
@@ -1428,77 +1561,75 @@
 
         html += '<div class="flex flex-wrap items-center gap-3 ml-auto">';
         html += '<div class="text-right hidden sm:block">';
-        html += '<div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">' + doneCount + '/' + items.length + ' Datang • ' + poCount + ' PO</div>';
+        html += '<div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">' + doneCount + '/' + items.length + ' Datang • ' + poCount + ' PO</div>';
         html += '<div class="w-28 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-1">';
-        html += '<div class="h-full bg-emerald-500 rounded-full transition-all duration-500 ease-out" style="width:' + pct + '%"></div>';
+        html += '<div class="h-full bg-emerald-500 rounded-full transition-all duration-700 ease-out" style="width:' + pct + '%"></div>';
         html += '</div></div>';
 
-        html += '<button type="button" data-doc-idx="' + entry.docIdx + '" class="js-copy-summary px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition-all duration-150 inline-flex items-center gap-1.5" title="Salin ringkasan dokumen ini">';
+        html += '<button type="button" data-doc-idx="' + entry.docIdx + '" class="js-copy-summary px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 hover:-translate-y-0.5 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition-all duration-150 inline-flex items-center gap-1.5" title="Salin ringkasan dokumen ini">';
         html += '<i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>';
         html += '<span>Salin Ringkasan</span>';
         html += '</button>';
         html += '</div></div>';
 
-        if (!isCollapsed) {
-          html += '<div class="overflow-x-auto row-enter" style="animation-duration:0.22s;">';
-          html += '<table class="w-full text-left border-collapse text-xs">';
-          html += '<thead><tr class="bg-slate-100/70 dark:bg-slate-800/40 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700/80">';
-          html += '<th class="py-2.5 px-3 font-bold w-10 text-center">No</th>';
-          html += '<th class="py-2.5 px-3 font-bold min-w-[220px]">Barang</th>';
-          html += '<th class="py-2.5 px-3 font-bold text-right">Qty PP</th>';
-          html += '<th class="py-2.5 px-3 font-bold">No. & Tgl PR</th>';
-          html += '<th class="py-2.5 px-3 font-bold">No. & Tgl PO</th>';
-          html += '<th class="py-2.5 px-3 font-bold text-right">Qty PO</th>';
-          html += '<th class="py-2.5 px-3 font-bold text-right">Sisa Aktif</th>';
-          html += '<th class="py-2.5 px-3 font-bold">Status</th>';
-          html += '</tr></thead><tbody class="divide-y divide-slate-200/70 dark:divide-slate-700/60">';
+        html += '<div data-acc-body="' + escapeHTML(docKey) + '" class="accordion-body ' + (isCollapsed ? 'is-collapsed' : '') + '">';
+        html += '<div class="accordion-inner overflow-x-auto">';
+        html += '<table class="w-full text-left border-collapse text-xs">';
+        html += '<thead><tr class="bg-slate-100/70 dark:bg-slate-800/40 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700/80">';
+        html += '<th class="py-2.5 px-3 font-bold w-10 text-center">No</th>';
+        html += '<th class="py-2.5 px-3 font-bold min-w-[220px]">Barang</th>';
+        html += '<th class="py-2.5 px-3 font-bold text-right">Qty PP</th>';
+        html += '<th class="py-2.5 px-3 font-bold">No. & Tgl PR</th>';
+        html += '<th class="py-2.5 px-3 font-bold">No. & Tgl PO</th>';
+        html += '<th class="py-2.5 px-3 font-bold text-right">Qty PO</th>';
+        html += '<th class="py-2.5 px-3 font-bold text-right">Sisa Aktif</th>';
+        html += '<th class="py-2.5 px-3 font-bold">Status</th>';
+        html += '</tr></thead><tbody class="divide-y divide-slate-200/70 dark:divide-slate-700/60 tabular-nums">';
 
-          items.forEach(function(itm, i) {
-            var isRejected = getItemCategory(itm) === 'DITOLAK';
-            var sisa = getActiveRemainingQty(itm);
-            var sisaCls = isRejected
-              ? 'text-slate-400 dark:text-slate-500'
-              : (sisa > 0 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-emerald-600 dark:text-emerald-400 font-semibold');
+        items.forEach(function(itm, i) {
+          var isRejected = getItemCategory(itm) === 'DITOLAK';
+          var sisa = getActiveRemainingQty(itm);
+          var sisaCls = isRejected
+            ? 'text-slate-400 dark:text-slate-500'
+            : (sisa > 0 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-emerald-600 dark:text-emerald-400 font-semibold');
 
-            html += '<tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition-colors duration-150">';
-            html += '<td class="py-2.5 px-3 text-center font-semibold text-slate-500">' + (i + 1) + '</td>';
-            html += '<td class="py-2.5 px-3">';
-            html += '<div class="font-bold text-slate-800 dark:text-slate-100">' + escapeHTML(itm.nama_barang || '-') + '</div>';
-            if (itm.kode_barang) {
-              html += '<div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">' + escapeHTML(itm.kode_barang) + '</div>';
-            }
-            html += '</td>';
-            html += '<td class="py-2.5 px-3 text-right font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">' + parseQtyNumber(itm.qty_pp).toLocaleString('id-ID') + ' <span class="text-[11px] font-medium text-slate-500">' + escapeHTML(itm.satuan) + '</span></td>';
+          html += '<tr class="table-row-hover hover:bg-blue-50/60 dark:hover:bg-slate-800/70">';
+          html += '<td class="py-2.5 px-3 text-center font-semibold text-slate-500">' + (i + 1) + '</td>';
+          html += '<td class="py-2.5 px-3">';
+          html += '<div class="font-bold text-slate-800 dark:text-slate-100">' + escapeHTML(itm.nama_barang || '-') + '</div>';
+          if (itm.kode_barang) {
+            html += '<div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">' + escapeHTML(itm.kode_barang) + '</div>';
+          }
+          html += '</td>';
+          html += '<td class="py-2.5 px-3 text-right font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">' + parseQtyNumber(itm.qty_pp).toLocaleString('id-ID') + ' <span class="text-[11px] font-medium text-slate-500">' + escapeHTML(itm.satuan) + '</span></td>';
 
-            html += '<td class="py-2.5 px-3 whitespace-nowrap">';
-            if (itm.no_pr) {
-              html += '<div class="font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1">' + escapeHTML(itm.no_pr) +
-                      '<button type="button" data-copy-text="' + escapeHTML(itm.no_pr) + '" data-copy-label="No. PR" class="js-copy text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="copy" class="w-3 h-3"></i></button></div>';
-              html += '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHTML(formatDisplayDate(itm.tgl_pr)) + '</div>';
-            } else {
-              html += '<span class="text-slate-400">-</span>';
-            }
-            html += '</td>';
+          html += '<td class="py-2.5 px-3 whitespace-nowrap">';
+          if (itm.no_pr) {
+            html += '<div class="font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1">' + escapeHTML(itm.no_pr) +
+                    '<button type="button" data-copy-text="' + escapeHTML(itm.no_pr) + '" data-copy-label="No. PR" class="js-copy text-slate-400 hover:text-blue-600 active:scale-90 transition-all"><i data-lucide="copy" class="w-3 h-3"></i></button></div>';
+            html += '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHTML(formatDisplayDate(itm.tgl_pr)) + '</div>';
+          } else {
+            html += '<span class="text-slate-400">-</span>';
+          }
+          html += '</td>';
 
-            html += '<td class="py-2.5 px-3 whitespace-nowrap">';
-            if (itm.no_po) {
-              html += '<div class="font-bold text-blue-700 dark:text-blue-300 inline-flex items-center gap-1">' + escapeHTML(itm.no_po) +
-                      '<button type="button" data-copy-text="' + escapeHTML(itm.no_po) + '" data-copy-label="No. PO" class="js-copy text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="copy" class="w-3 h-3"></i></button></div>';
-              html += '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHTML(formatDisplayDate(itm.tgl_po)) + '</div>';
-            } else {
-              html += '<span class="text-slate-400">-</span>';
-            }
-            html += '</td>';
+          html += '<td class="py-2.5 px-3 whitespace-nowrap">';
+          if (itm.no_po) {
+            html += '<div class="font-bold text-blue-700 dark:text-blue-300 inline-flex items-center gap-1">' + escapeHTML(itm.no_po) +
+                    '<button type="button" data-copy-text="' + escapeHTML(itm.no_po) + '" data-copy-label="No. PO" class="js-copy text-slate-400 hover:text-blue-600 active:scale-90 transition-all"><i data-lucide="copy" class="w-3 h-3"></i></button></div>';
+            html += '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHTML(formatDisplayDate(itm.tgl_po)) + '</div>';
+          } else {
+            html += '<span class="text-slate-400">-</span>';
+          }
+          html += '</td>';
 
-            html += '<td class="py-2.5 px-3 text-right font-semibold text-blue-700 dark:text-blue-300 whitespace-nowrap">' + (parseQtyNumber(itm.qty_po) > 0 ? parseQtyNumber(itm.qty_po).toLocaleString('id-ID') : '-') + '</td>';
-            html += '<td class="py-2.5 px-3 text-right whitespace-nowrap ' + sisaCls + '">' + sisa.toLocaleString('id-ID') + '</td>';
-            html += '<td class="py-2.5 px-3">' + renderStatusBadge(itm) + '</td>';
-            html += '</tr>';
-          });
+          html += '<td class="py-2.5 px-3 text-right font-semibold text-blue-700 dark:text-blue-300 whitespace-nowrap">' + (parseQtyNumber(itm.qty_po) > 0 ? parseQtyNumber(itm.qty_po).toLocaleString('id-ID') : '-') + '</td>';
+          html += '<td class="py-2.5 px-3 text-right whitespace-nowrap ' + sisaCls + '">' + sisa.toLocaleString('id-ID') + '</td>';
+          html += '<td class="py-2.5 px-3">' + renderStatusBadge(itm) + '</td>';
+          html += '</tr>';
+        });
 
-          html += '</tbody></table></div>';
-        }
-
+        html += '</tbody></table></div></div>';
         html += '</div>';
       });
 
@@ -1534,7 +1665,7 @@
       html += '<th class="py-3 px-3 font-bold text-right">Qty PO</th>';
       html += '<th class="py-3 px-3 font-bold text-right">Sisa Aktif</th>';
       html += '<th class="py-3 px-3 font-bold">Status</th>';
-      html += '</tr></thead><tbody class="divide-y divide-slate-200/80 dark:divide-slate-700/70">';
+      html += '</tr></thead><tbody class="divide-y divide-slate-200/80 dark:divide-slate-700/70 tabular-nums">';
 
       pageSlice.forEach(function(row, idx) {
         var pp = row.pp;
@@ -1546,11 +1677,11 @@
           : (sisa > 0 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-emerald-600 dark:text-emerald-400 font-semibold');
         var rowDelay = Math.min(idx * 25, 220);
 
-        html += '<tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition-colors duration-150 row-enter" style="animation-delay:' + rowDelay + 'ms;">';
+        html += '<tr class="table-row-hover hover:bg-blue-50/60 dark:hover:bg-slate-800/70 row-enter" style="animation-delay:' + rowDelay + 'ms;">';
         html += '<td class="py-3 px-3 text-center font-semibold text-slate-500">' + (startIdx + idx + 1) + '</td>';
         html += '<td class="py-3 px-3 whitespace-nowrap">';
         html += '<div class="font-extrabold text-slate-900 dark:text-white inline-flex items-center gap-1">' + escapeHTML(pp.no_pp || '-') +
-                (pp.no_pp && pp.no_pp !== '-' ? '<button type="button" data-copy-text="' + escapeHTML(pp.no_pp) + '" data-copy-label="No. PP" class="js-copy text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="copy" class="w-3 h-3"></i></button>' : '') + '</div>';
+                (pp.no_pp && pp.no_pp !== '-' ? '<button type="button" data-copy-text="' + escapeHTML(pp.no_pp) + '" data-copy-label="No. PP" class="js-copy text-slate-400 hover:text-blue-600 active:scale-90 transition-all"><i data-lucide="copy" class="w-3 h-3"></i></button>' : '') + '</div>';
         html += '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHTML(formatDisplayDate(pp.tgl_pp)) + ' • ' + escapeHTML(pp.user || '-') + '</div>';
         html += '</td>';
 
@@ -1587,7 +1718,7 @@
       var end = Math.min(totalRecords, currentPage * rowsPerPage);
 
       var html = '<div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs filter-reveal">';
-      html += '<p class="text-slate-500 dark:text-slate-400 font-medium">Menampilkan <b class="text-slate-800 dark:text-slate-200">' + start + '–' + end + '</b> dari <b class="text-slate-800 dark:text-slate-200">' + totalRecords + '</b> ' + unitLabel + '</p>';
+      html += '<p class="text-slate-500 dark:text-slate-400 font-medium tabular-nums">Menampilkan <b class="text-slate-800 dark:text-slate-200">' + start + '–' + end + '</b> dari <b class="text-slate-800 dark:text-slate-200">' + totalRecords + '</b> ' + unitLabel + '</p>';
 
       if (totalPages > 1) {
         html += '<div class="flex items-center gap-1.5">';
@@ -1601,7 +1732,7 @@
           var activeCls = p === currentPage
             ? 'bg-blue-600 text-white border-blue-600 shadow-sm scale-105'
             : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700';
-          html += '<button type="button" onclick="goToPage(' + p + ')" class="w-8 h-8 rounded-lg font-bold border transition-all duration-150 active:scale-95 ' + activeCls + '">' + p + '</button>';
+          html += '<button type="button" onclick="goToPage(' + p + ')" class="w-8 h-8 rounded-lg font-bold border transition-all duration-200 active:scale-90 ' + activeCls + '">' + p + '</button>';
         }
 
         html += '<button type="button" onclick="goToPage(' + (currentPage + 1) + ')" ' + (currentPage === totalPages ? 'disabled' : '') + ' class="px-3 py-1.5 rounded-lg font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all duration-150">Berikutnya</button>';
